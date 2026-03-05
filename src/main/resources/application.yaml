@@ -1,0 +1,19 @@
+server:
+  port:9091
+
+com:
+  kafka:
+    camel:
+      topicName:  superhero-information
+      deadLetter:
+        topicName: superhero-information-dlx
+        retries: 3
+        delay: 5000
+
+camel:
+  component:
+    kafka:
+      brokers: ${BOOTSTRAP_SERVERS:http://localhost:9092}
+spring:
+  application:
+    name: superhero-searcher
